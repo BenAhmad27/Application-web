@@ -1,0 +1,23 @@
+<h1>Liste des Produits</h1>
+
+<% if user_signed_in? %>
+  <p><%= link_to "+ Créer un nouveau produit", new_product_path %></p>
+  <hr>
+<% end %>
+
+<div id="products">
+  <ul>
+    <% @products.each do |product| %>
+      <li style="margin-bottom: 10px;">
+        <strong><%= link_to product.name, product %></strong> 
+        <small>(Posté par : <%= product.user.email %>)</small>
+      </li>
+    <% end %>
+  </ul>
+</div>
+
+<br>
+<% if !user_signed_in? %>
+  <hr>
+  <%= button_to "Se connecter", new_user_session_path %>
+<% end %>

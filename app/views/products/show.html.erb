@@ -1,0 +1,40 @@
+<% cache @product do %>
+  <h1><%= @product.name %></h1>
+<% end %>
+<p><%= link_to "← Retour aux produits", products_path %></p>
+
+<hr>
+
+<div style="display: flex; gap: 20px; align-items: flex-start;">
+  <%# Partie Gauche : Image %>
+  <div>
+    <% if @product.image_description&.attachment&.attached? %>
+      <%= image_tag @product.image_description.attachment, style: "max-width: 400px; border: 1px solid #ddd;" %>
+    <% else %>
+      <div style="width: 200px; height: 150px; background: #eee; text-align: center; line-height: 150px;">
+        Aucune image
+      </div>
+    <% end %>
+  </div>
+
+  <%# Partie Droite : Infos %>
+  <div>
+    <h1><%= @product.name %></h1>
+    
+    <% cache @product do %>
+      <div style="margin: 20px 0; line-height: 1.6;">
+        <%= @product.description %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<hr>
+
+<% if user_signed_in? %>
+  <div style="display: flex; gap: 10px;">
+    <%= link_to "Modifier ce produit", edit_product_path(@product) %>
+    |
+    <%= button_to "Supprimer", @product, method: :delete, data: { turbo_confirm: "Êtes-vous sûr ?" } %>
+  </div>
+<% end %>

@@ -1,0 +1,41 @@
+<%= form_with model: product do |form| %>
+  <% if form.object.errors.any? %>
+    <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 20px;">
+      <strong><%= pluralize(form.object.errors.count, "erreur") %> :</strong>
+      <ul>
+        <% form.object.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p>
+    <%= form.label :name, "Nom du produit :" %><br>
+    <%= form.text_field :name, size: 40 %>
+  </p>
+
+  <p>
+    <%= form.label :description, "Description :" %><br>
+    <%= form.rich_textarea :description %>
+  </p>
+
+  <fieldset style="border: 1px solid #ccc; padding: 10px; margin-top: 10px;">
+    <legend>Image du produit</legend>
+    <%= form.fields_for :image_description, (product.image_description || product.build_image_description) do |img_form| %>
+      
+      <% if img_form.object.attachment.attached? %>
+        <p>
+          <em>Image actuelle :</em><br>
+          <%= image_tag img_form.object.attachment.variant(resize_to_limit: [100, 100]) %>
+        </p>
+      <% end %>
+
+      <%= img_form.file_field :attachment, accept: "image/*" %>
+    <% end %>
+  </fieldset>
+
+  <p style="margin-top: 20px;">
+    <%= form.submit "Enregistrer le produit" %>
+  </p>
+<% end %>

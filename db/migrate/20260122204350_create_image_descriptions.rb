@@ -1,0 +1,7 @@
+class CreateImageDescriptions < ActiveRecord::Migration[8.1]
+  def change
+    create_table :image_descriptions do |t|
+     t.references :imageable, polymorphic: true, null: false
+    end
+  end
+end
